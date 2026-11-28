@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>guidecite - RAG over WHO/CDC/NICE Guidelines with Verified Citations</title>
+  <meta name="description" content="Download guidecite for Windows. GuideCite provides RAG over WHO, CDC, and NICE clinical guidelines with verified citations, hybrid retrieval, reranking, and a web app. Simple setup for non-technical users.">
+  <meta name="keywords" content="fastapi, information-retrieval, langchain, llm, medical-nlp, ollama, qdrant, rag, ragas, retrieval-augmented-generation">
+  <meta name="author" content="guidecite">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="guidecite - RAG over WHO/CDC/NICE Guidelines with Verified Citations">
+  <meta property="og:description" content="Download guidecite for Windows. GuideCite provides RAG over WHO, CDC, and NICE clinical guidelines with verified citations, hybrid retrieval, reranking, and a web app. Simple setup for non-technical users.">
+  <meta property="og:type" content="website">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f4f7fb;
+      color: #2d3748;
+      line-height: 1.6;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      max-width: 900px;
+      width: 100%;
+      background-color: #ffffff;
+      padding: 30px 25px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+    h1 {
+      font-size: 2.2rem;
+      line-height: 1.2;
+      color: #1a202c;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 1.6rem;
+      color: #2d3748;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.5rem;
+    }
+    h3 {
+      font-size: 1.25rem;
+      color: #2d3748;
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+    p {
+      margin-bottom: 1rem;
+      color: #4a5568;
+    }
+    ul {
+      margin-bottom: 1rem;
+      padding-left: 1.5rem;
+      color: #4a5568;
+    }
+    li {
+      margin-bottom: 0.5rem;
+    }
+    a {
+      color: #3182ce;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: linear-gradient(135deg, #8e44ad, #3498db);
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(52, 152, 219, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin: 1rem 0 1.5rem 0;
+      text-align: center;
+      border: none;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(52, 152, 219, 0<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>guidecite - Ask Clinical Guidelines, Get Verified Answers</title>
+<meta name="description" content="Download guidecite for Windows. Ask questions about WHO, CDC, and NICE clinical guidelines and receive answers with verified citations. Hybrid retrieval, reranking, a simple web app, and rigorous evaluation with RAGAS and MedQA.">
+<meta name="keywords" content="guidecite, fastapi, information-retrieval, langchain, llm, medical-nlp, ollama, qdrant, rag, ragas, retrieval-augmented-generation, clinical guidelines, verified citations">
+<meta name="author" content="guidecite">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1f6feb">
+<link rel="canonical" href="https://github.com/zippie127/guidecite">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="guidecite">
+<meta property="og:title" content="guidecite - Ask Clinical Guidelines, Get Verified Answers">
+<meta property="og:description" content="Ask questions about WHO, CDC, and NICE clinical guidelines and receive answers with verified citations. Simple Windows setup for non-technical users.">
+<meta property="og:url" content="https://github.com/zippie127/guidecite">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="guidecite - Ask Clinical Guidelines, Get Verified Answers">
+<meta name="twitter:description" content="Ask questions about WHO, CDC, and NICE clinical guidelines and receive answers with verified citations. Simple Windows setup.">
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #f2f5fa;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #253044;
+    line-height: 1.7;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 18px 60px 18px;
+  }
+  .card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(23, 43, 77, 0.08);
+    padding: 36px 30px;
+  }
+  h1 {
+    font-size: 2.2rem;
+    line-height: 1.25;
+    font-weight: 750;
+    color: #16202f;
+    margin: 0 0 16px 0;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+    font-weight: 700;
+    color: #16202f;
+    margin: 44px 0 14px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e6ecf5;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #22314a;
+    margin: 26px 0 8px 0;
+  }
+  p {
+    margin: 0 0 16px 0;
+    color: #3d4a60;
+  }
+  ul, ol {
+    margin: 0 0 18px 0;
+    padding-left: 24px;
+    color: #3d4a60;
+  }
+  li {
+    margin-bottom: 9px;
+  }
+  strong {
+    color: #16202f;
+  }
+  a {
+    color: #1f6feb;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  .button-row {
+    margin: 26px 0 8px 0;
+    text-align: left;
+  }
+  .btn {
+    display: inline-block;
+    padding: 16px 34px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1f6feb 0%, #7c3aed 55%, #0891b2 100%);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(31, 111, 235, 0.32);
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    letter-spacing: 0.01em;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(31, 111, 235, 0.42);
+    text-decoration: none;
+  }
+  .btn-note {
+    display: block;
+    font-size: 0.9rem;
+    color: #5a6b85;
+    margin-top: 12px;
+    font-weight: 500;
+  }
+  .callout {
+    background-color: #f0f6ff;
+    border-left: 5px solid #1f6feb;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 22px 0;
+    color: #2b3a52;
+  }
+  .callout p:last-child {
+    margin-bottom: 0;
+  }
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0;
+  }
+  .steps li {
+    position: relative;
+    padding-left: 46px;
+    margin-bottom: 18px;
+  }
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 32px;
+    height: 32px;
+    background-color: #e8f0fd;
+    color: #1f6feb;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 20px 0 10px 0;
+  }
+  .tile {
+    flex: 1 1 260px;
+    background-color: #f8fafd;
+    border: 1px solid #e6ecf5;
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .tile h3 {
+    margin-top: 0;
+    margin-bottom: 6px;
+    font-size: 1.05rem;
+  }
+  .tile p {
+    margin-bottom: 0;
+    font-size: 0.97rem;
+  }
+  .small {
+    font-size: 0.92rem;
+    color: #5a6b85;
+  }
+  @media (max-width: 600px) {
+    body {
+      font-size: 16px;
+    }
+    .card {
+      padding: 26px 18px;
+      border-radius: 12px;
+    }
+    h1 {
+      font-size: 1.7rem;
+    }
+    h2 {
+      font-size: 1.28rem;
+      margin-top: 34px;
+    }
+    .btn {
+      display: block;
+      text-align: center;
+      padding: 15px 20px;
+      font-size: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <main class="card">
+
+    <h1>📚 guidecite - Ask Clinical Guidelines, Get Verified Answers</h1>
+
+    <p>guidecite lets you ask plain questions about major clinical guidelines and get clear answers that show exactly where the information came from. It searches trusted guidance collections from WHO, CDC, and NICE, then quotes the source passages so you can check every answer yourself.</p>
+
+    <div class="button-row">
+      <a class="btn" href="https://github.com/zippie127/guidecite">⬇️ Download guidecite</a>
+      <span class="btn-note">Visit this link to download the application.</span>
+    </div>
+
+    <p>If you have ever scrolled through hundreds of pages of guidance just to find one recommendation, guidecite is built for you. Ask a question in everyday language, get a short answer, and see the exact guideline passage behind it.</p>
+
+    <h2>✨ What guidecite Does For You</h2>
+
+    <p>guidecite is a question-and-answer tool that reads clinical guidance documents for you and answers from them. It does not guess or invent advice. Every answer is tied to real statements found in the source material.</p>
+
+    <div class="grid">
+      <div class="tile">
+        <h3>Answers with receipts</h3>
+        <p>Each reply includes the guideline, section, and passage it came from, so you can confirm it in seconds.</p>
+      </div>
+      <div class="tile">
+        <h3>Guidance from three major sources</h3>
+        <p>Search across WHO, CDC, and NICE collections from one simple search box instead of three different websites.</p>
+      </div>
+      <div class="tile">
+        <h3>Better searching</h3>
+        <p>Two search methods run together and a second pass reorders the results, so the most relevant passage rises to the top.</p>
+      </div>
+      <div class="tile">
+        <h3>Works on your own computer</h3>
+        <p>The language model can run locally through Ollama, so your questions stay on your machine.</p>
+      </div>
+      <div class="tile">
+        <h3>A web page you can click</h3>
+        <p>A friendly browser window opens on your computer. Type, read, and browse citations without touching a command line.</p>
+      </div>
+      <div class="tile">
+        <h3>Tested for accuracy</h3>
+        <p>Answers are measured with RAGAS scoring and MedQA benchmark questions so quality is checked, not assumed.</p>
+      </div>
+    </div>
+
+    <h2>🚀 Getting Started</h2>
+
+    <p>guidecite is a Windows desktop-style application with a web interface that opens in your browser. You do not need to be a programmer to run it. You will download it, open it, and start asking questions.</p>
+
+    <h3>What you need first</h3>
+    <ul>
+      <li>A Windows 10 or Windows 11 computer (64-bit recommended).</li>
+      <li>At least 8 GB of memory, with 16 GB recommended for smoother local model performance.</li>
+      <li>About 10 GB of free disk space for the application, the search index, and the local model.</li>
+      <li>A stable internet connection for the first-time download and for pulling the local model files.</li>
+      <li>A modern browser such as Microsoft Edge, Google Chrome, or Mozilla Firefox.</li>
+    </ul>
+
+    <h3>💾 Download and Setup</h3>
+
+    <ol class="steps">
+      <li>
+        <strong>Open the download page.</strong> Visit <a href="https://github.com/zippie127/guidecite">https://github.com/zippie127/guidecite</a> to download the application.
+      </li>
+      <li>
+        <strong>Save the download.</strong> Choose a folder you can find again, such as your Downloads folder or a new folder named guidecite on your desktop.
+      </li>
+      <li>
+        <strong>Open the folder.</strong> Double-click the downloaded item. Windows may show a blue "Windows protected your PC" message the first time; select "More info" and then "Run anyway" if you trust the source.
+      </li>
+      <li>
+        <strong>Follow the on-screen prompts.</strong> Accept the default location and finish the setup. The process usually takes a few minutes.
+      </li>
+      <li>
+        <strong>Launch guidecite.</strong> A shortcut appears in your Start menu. Click it and your browser will open the guidecite page automatically.
+      </li>
+      <li>
+        <strong>Wait for the first start.</strong> The very first launch builds the search index and prepares the local model. This can take 10 to 20 minutes. Later starts take only seconds.
+      </li>
+    </ol>
+
+    <div class="callout">
+      <p><strong>Tip:</strong> Keep the guidecite window open while you work. It runs quietly in the background and the browser page needs it to stay active.</p>
+    </div>
+
+    <h2>🔎 Asking Your First Question</h2>
+
+    <p>When the guidecite page opens, you will see a single search box. Type any question the way you would say it out loud, then press Enter or click the search button.</p>
+
+    <ul>
+      <li>Try: "What is the recommended first-line treatment for uncomplicated hypertension?"</li>
+      <li>Try: "How long should a child with fever be observed before further testing?"</li>
+      <li>Try: "What are the hand hygiene steps before putting on gloves?"</li>
+    </ul>
+
+    <p>A few seconds later you will see an answer at the top and a list of sources underneath. Click any source to expand the exact passage that was used. If you want to read further, each source includes a reference to the original guideline document.</p>
+
+    <h3>Reading the citations</h3>
+    <p>Every citation shows the guideline name, the section title, and a direct excerpt. This lets you confirm the answer against the official document rather than trusting a summary. If a passage does not fully support a statement, treat it as a pointer to read more, not as a final answer.</p>
+
+    <h3>Refining your search</h3>
+    <p>If the first answer misses the mark, click the search box again and add detail, such as the population or age group, the care setting, or the specific condition. Narrower questions produce sharper citations.</p>
+
+    <h2>🧠 How It Works Behind the Scenes</h2>
+
+    <p>You do not need to understand any of this to use guidecite, but here is a plain description for the curious.</p>
+
+    <ul>
+      <li><strong>Two search methods at once:</strong> guidecite combines keyword matching with meaning-based matching so both exact phrases and related ideas are found.</li>
+      <li><strong>A reranking pass:</strong> the strongest candidate passages are reordered by a second scoring step before the answer is written.</li>
+      <li><strong>A local model:</strong> the answer is drafted by a language model running on your own computer through Ollama, so your questions are not sent to an external service.</li>
+      <li><strong>A vector store:</strong> passages are stored in Qdrant so lookups stay fast even with thousands of pages indexed.</li>
+      <li><strong>A web application:</strong> a FastAPI service serves the page you see in your browser.</li>
+    </ul>
+
+    <h2>📊 Built-In Quality Checks</h2>
+
+    <p>Accuracy claims only matter if they are measured. guidecite includes an evaluation suite that runs automatically and produces a report you can review.</p>
+
+    <ul>
+      <li><strong>RAGAS scoring</strong> measures how faithful answers are to the retrieved passages, how relevant the retrieved passages are, and how completely the answer addresses the question.</li>
+      <li><strong>MedQA benchmark questions</strong> test the full pipeline against a standard set of medical exam-style questions to show reliable performance.</li>
+      <li><strong>Citation verification</strong> confirms that quoted passages actually appear in the indexed guidelines, catching any drift before it reaches you.</li>
+    </ul>
+
+    <p>The results are written to a readable report so you can see the numbers instead of taking them on faith.</p>
+
+    <h2>🛠️ Common Questions</h2>
+
+    <h3>The page will not open</h3>
+    <p>Make sure the guidecite window is still running. Close your browser tab, then click the guidecite shortcut again. If a port is already in use, close other copies of the application and try once more.</p>
+
+    <h3>The first answer is slow</h3>
+    <p>The first launch loads the local model into memory, which takes a while. Once it is loaded, answers arrive in a few seconds.</p>
+
+    <h3>The answer seems incomplete</h3>
+    <p>Add detail to your question, then check the citations underneath. Expanding a source shows the exact wording you can rely on.</p>
+
+    <h3>I want to free up disk space</h3>
+    <p>Close guidecite and remove the downloaded setup files. The index and model files can be removed from the settings area if you no longer need them.</p>
+
+    <h2>🙋 Getting Help</h2>
+
+    <p>If something does not work, visit the project page and open an issue describing what you saw. Include your Windows version, the step where the problem occurred, and any message shown on screen. That information makes it much easier to help you quickly.</p>
+
+    <div class="button-row">
+      <a class="btn" href="https://github.com/zippie127/guidecite">📥 Get guidecite Now</a>
+      <span class="btn-note">Visit this link to download the application.</span>
+    </div>
+
+    <p class="small">guidecite is intended to help you find and read clinical guidance faster. Always confirm recommendations against the original guideline documents before making decisions.</p>
+
+  </main>
+</div>
+</body>
+</html>
